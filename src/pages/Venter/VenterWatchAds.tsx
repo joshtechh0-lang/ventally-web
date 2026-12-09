@@ -15,8 +15,19 @@ declare global { interface Window { adsbygoogle: unknown[] } }
 // Each ad watch gets its own AdSenseBanner instance via the `key` prop,
 // so a fresh <ins> element is created for every ad — AdSense requires a
 // new element for each push() call; reusing the same element silently fails.
-function AdSenseBanner() {
+function AdSenseBanner({ onStatus }: { onStatus: (s: 'filled' | 'unfilled') => void }) {
+  const insRef = useRef<HTMLModElement | null>(null);
   useEffect(() => {
+    // Report whether Google actually filled the slot (data-ad-status), or give up after 8s
+    const el = insRef.current;
+    let done = false;
+    const report = (st: 'filled' | 'unfilled') => { if (!done) { done = true; onStatus(st); } };
+    const mo = new MutationObserver(() => {
+      const st = el?.getAttribute('data-ad-status');
+      if (st === 'filled') report('filled'); else if (st === 'unfilled') report('unfilled');
+    });
+    if (el) mo.observe(el, { attributes: true, attributeFilter: ['data-ad-status'] });
+    const fail = setTimeout(() => report('unfilled'), 8000);
     // rAF + 50ms gives the browser time to paint the element at its real
     // dimensions before AdSense measures availableWidth.
     const raf = requestAnimationFrame(() => {
@@ -27,11 +38,12 @@ function AdSenseBanner() {
       }, 100);
       return () => clearTimeout(t);
     });
-    return () => cancelAnimationFrame(raf);
+    return () => { cancelAnimationFrame(raf); clearTimeout(fail); mo.disconnect(); };
   }, []); // runs once on mount — each new key= gives a fresh mount
 
   return (
     <ins
+      ref={insRef}
       className="adsbygoogle"
       style={{ display: 'block', width: '100%', height: '250px' }}
       data-ad-client="ca-pub-2329497752967659"
@@ -79,6 +91,8 @@ export const VenterWatchAds = () => {
   const [showRewardChoice, setShowRewardChoice] = useState(false);
   const [rewardClaimed, setRewardClaimed] = useState(false);
   const [claiming, setClaiming] = useState(false);
+  const [adStatus, setAdStatus] = useState<'loading' | 'ready' | 'failed'>('loading');
+  const [attempt, setAttempt] = useState(0);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const allDone = adsWatched >= AD_COUNT;
@@ -93,7 +107,19 @@ export const VenterWatchAds = () => {
 
   const startAd = () => {
     if (watching || allDone) return;
+    setAdStatus('loading');
+    setAttempt(a => a + 1);
     setWatching(true);
+  };
+
+  const retryAd = () => {
+    setAdStatus('loading');
+    setAttempt(a => a + 1);
+  };
+
+  // The countdown only starts once an ad has actually loaded
+  const beginCountdown = () => {
+    if (timerRef.current) clearInterval(timerRef.current);
     setCountdown(AD_DURATION);
     timerRef.current = setInterval(() => {
       setCountdown(prev => {
@@ -196,7 +222,7 @@ export const VenterWatchAds = () => {
           {/* AdSense unit — only mounted while watching; key=adsWatched
               forces a fresh <ins> element for each new ad, which is
               required because AdSense won't re-fill a used element */}
-          {watching && (
+          {watching && adStatus !== 'failed' && (
             <div
               className="w-full rounded-2xl mb-4 overflow-hidden"
               style={{
@@ -205,11 +231,22 @@ export const VenterWatchAds = () => {
                 minHeight: 250,
               }}
             >
-              <AdSenseBanner key={adsWatched} />
+              <AdSenseBanner
+                key={`${adsWatched}-${attempt}`}
+                onStatus={(st) => { if (st === 'filled') { setAdStatus('ready'); beginCountdown(); } else { setAdStatus('failed'); } }}
+              />
             </div>
           )}
 
-          {watching ? (
+          {watching && adStatus === 'loading' ? (
+            <p className="text-white/60 text-sm">Loading ad…</p>
+          ) : watching && adStatus === 'failed' ? (
+            <>
+              <p className="text-white text-sm font-semibold mb-1">The ad couldn't load</p>
+              <p className="text-white/55 text-xs mb-4">Your progress is saved ({adsWatched} of {AD_COUNT} ads). Check your connection or turn off any ad blocker, then try again.</p>
+              <Button variant="primary" onClick={retryAd} fullWidth>Retry</Button>
+            </>
+          ) : watching ? (
             <>
               <div className="flex items-center justify-between mb-2">
                 <p className="text-xs text-white/40">Ad {adsWatched + 1} of {AD_COUNT} — please keep this page open</p>
