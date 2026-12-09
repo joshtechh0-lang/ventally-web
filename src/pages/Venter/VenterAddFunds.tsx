@@ -11,26 +11,19 @@ import type { RootState } from '../../store/store';
 import { toastError } from '../../utils/toast';
 import { cn } from '../../utils/cn';
 
-// Pay-as-you-go top-up packs (one-time purchases)
+// Pay-as-you-go top-up packs (one-time $5 purchases)
 const PAYG_PACKS = [
   {
     id: 'voice_top_up',
-    label: '15 voice minutes',
-    sublabel: '$0.69/min · ~15 minutes of support',
-    price: 19.99,
+    label: '5 voice minutes',
+    sublabel: '$0.69/min · ~5 minutes of voice support',
+    price: 5.00,
   },
   {
     id: 'text_top_up',
-    label: '50 chat messages',
-    sublabel: '$0.39/min · text at your own pace',
-    price: 14.99,
-  },
-  {
-    id: 'support_boost',
-    label: 'Voice + chat bundle',
-    sublabel: '30 min + 50 messages · best value',
-    price: 34.99,
-    badge: 'Best value',
+    label: '20 outgoing texts',
+    sublabel: '$0.39/msg · chat at your own pace',
+    price: 5.00,
   },
 ];
 
@@ -109,7 +102,7 @@ export const VenterAddFunds = () => {
           <div className="flex gap-3 mt-2 text-xs text-white/50">
             <span>📞 $0.69/min voice</span>
             <span>·</span>
-            <span>💬 $0.39/min chat</span>
+            <span>💬 $0.39/msg chat</span>
           </div>
         </div>
         <Button
