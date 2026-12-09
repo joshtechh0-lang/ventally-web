@@ -170,7 +170,7 @@ export const VenterAddFunds = () => {
             <div>
               <p className="text-white font-bold text-base">Membership</p>
               <p className="text-white/60 text-sm mt-0.5">60 ad-free minutes every month. Unused minutes roll over.</p>
-              <p className="text-primary text-xs font-semibold mt-1">From $20/mo · subscribe anytime</p>
+              <p className="text-primary text-xs font-semibold mt-1">$25/mo · subscribe anytime</p>
             </div>
           </div>
           <ChevronRight size={18} className="text-white/40 flex-shrink-0 ml-2" />
