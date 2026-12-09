@@ -128,7 +128,7 @@ export const VenterRouter = () => {
         <Route path="crisis-immediate-help" element={<VenterCrisisImmediateHelp />} />
         <Route path="crisis-988-support" element={<VenterCrisis988Support />} />
         <Route path="subscription" element={<Navigate to="/venter/wallet" replace />} />
-        <Route path="subscription/plans" element={<Navigate to="/venter/wallet/add-funds" replace />} />
+        <Route path="subscription/plans" element={<VenterChoosePlan />} />
         <Route path="subscription/details" element={<Navigate to="/venter/wallet" replace />} />
         <Route path="settings" element={<VenterSettings />} />
         <Route path="payment-check" element={<VenterPaymentCheckScreen />} />

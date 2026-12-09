@@ -160,7 +160,7 @@ export const VenterAddFunds = () => {
       <div
         className="p-5 rounded-2xl cursor-pointer transition-all hover:scale-[1.01] active:scale-100"
         style={{ background: 'rgba(124,58,237,0.12)', border: '1.5px solid rgba(167,139,250,0.3)' }}
-        onClick={() => navigate('/venter/wallet')}
+        onClick={() => navigate('/venter/subscription/plans')}
       >
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-4">

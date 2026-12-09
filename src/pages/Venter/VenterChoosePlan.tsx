@@ -143,7 +143,7 @@ export const VenterChoosePlan = () => {
         planId: selectedPlan,
         billingCycle: planType,
         uiMode: 'embedded',
-        returnUrl: 'https://ventally-web-ten.vercel.app/venter/subscription',
+        returnUrl: window.location.origin + '/venter/wallet',
       });
       
       if (res.data?.clientSecret) {
