@@ -75,6 +75,7 @@ function getStoredProgress(): number {
 }
 
 function saveProgress(watched: number) {
+  if (watched > 0) apiInstance.post('ads/progress').catch(() => {}); // count it on the server too
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
       watched,
@@ -93,6 +94,13 @@ export const VenterWatchAds = () => {
   const [claiming, setClaiming] = useState(false);
   const [adStatus, setAdStatus] = useState<'loading' | 'ready' | 'failed'>('loading');
   const [attempt, setAttempt] = useState(0);
+  // Progress lives on the server so every device sees the same count
+  useEffect(() => {
+    apiInstance.get('ads/progress').then(res => {
+      const n = Number(res.data?.watched);
+      if (!Number.isNaN(n)) setAdsWatched(Math.min(n, AD_COUNT));
+    }).catch(() => {});
+  }, []);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const allDone = adsWatched >= AD_COUNT;
