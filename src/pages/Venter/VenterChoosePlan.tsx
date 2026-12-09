@@ -274,8 +274,8 @@ export const VenterChoosePlan = () => {
           </div>
         )}
 
-        {/* Advanced Toggle */}
-        {!loading && plans.length > 0 && (
+        {/* Advanced Toggle - only when an advanced plan exists */}
+        {!loading && plans.some(p => isAdvancedPlan(p.name)) && (
           <button 
             onClick={() => setShowAdvanced(prev => !prev)}
             className="flex items-center justify-center gap-2 w-full text-white/80 hover:text-white font-medium text-sm mb-6 transition-colors group py-2"
