@@ -132,9 +132,6 @@ export const VenterAddFunds = () => {
                 <div>
                   <div className="flex items-center gap-2">
                     <p className="text-white font-semibold text-sm">{pack.label}</p>
-                    {pack.badge && (
-                      <span className="text-xs bg-primary/20 text-primary px-2 py-0.5 rounded-full font-semibold">{pack.badge}</span>
-                    )}
                   </div>
                   <p className="text-white/50 text-xs mt-0.5">{pack.sublabel}</p>
                 </div>
