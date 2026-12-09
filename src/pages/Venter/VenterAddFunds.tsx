@@ -11,18 +11,12 @@ import type { RootState } from '../../store/store';
 import { toastError } from '../../utils/toast';
 import { cn } from '../../utils/cn';
 
-// Pay-as-you-go top-up packs (one-time $5 purchases)
+// Pay-as-you-go top-up (one-time $5 purchase). The chat top-up returns once chat is billed per message.
 const PAYG_PACKS = [
   {
     id: 'voice_top_up',
-    label: '5 voice minutes',
-    sublabel: '$0.69/min · ~5 minutes of voice support',
-    price: 5.00,
-  },
-  {
-    id: 'text_top_up',
-    label: '20 outgoing texts',
-    sublabel: '$0.39/msg · chat at your own pace',
+    label: '11 voice minutes',
+    sublabel: '$5.00 top-up · better value than pay-as-you-go',
     price: 5.00,
   },
 ];
