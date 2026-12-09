@@ -243,7 +243,7 @@ export const FindingListener = () => {
             {paymentMode === 'payg' && (
               <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/8 border border-white/15 mb-4 text-xs font-medium text-white/70">
                 <span>💳</span>
-                <span>{isCall ? '$0.69/min · voice' : '$0.39/min · chat'}</span>
+                <span>{isCall ? '$0.69/min · voice' : '$0.39/msg · chat'}</span>
               </div>
             )}
             <h1 className="text-xl font-bold text-white mb-2">{isChat ? chatTitle : title}{dots}</h1>

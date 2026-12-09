@@ -331,7 +331,7 @@ export const VenterDashboard = () => {
                     >
                       <span className="text-xl">💬</span>
                       <span className="text-sm font-semibold text-white">Start chat</span>
-                      <span className="text-xs text-white/50">$0.39/min</span>
+                      <span className="text-xs text-white/50">$0.39/msg</span>
                     </button>
                   </div>
                   {/* Use earned ad reward if available, otherwise show Try for free */}
@@ -397,7 +397,7 @@ export const VenterDashboard = () => {
                     >
                       <span className="text-lg">💬</span>
                       <span className="text-xs font-semibold text-white">Start chat</span>
-                      <span className="text-xs text-white/40">$0.39/min</span>
+                      <span className="text-xs text-white/40">$0.39/msg</span>
                     </button>
                   </div>
                 </div>

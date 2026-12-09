@@ -190,7 +190,7 @@ export const VenterWallet = () => {
                   </div>
                   <div className="flex justify-between items-center gap-4">
                     <p className="text-sm text-gray-400">Chat Rate</p>
-                    <p className="text-sm font-medium text-white text-right">$0.39/min</p>
+                    <p className="text-sm font-medium text-white text-right">$0.39/msg</p>
                   </div>
                   <div className="flex justify-between items-center gap-4">
                     <p className="text-sm text-gray-400">Billing</p>
