@@ -28,7 +28,7 @@ export const VenterWallet = () => {
           getTransactions(5, 0),
           getMySubscription(),
         ]);
-        if (balRes.status === 'fulfilled') setBalance(balRes.value?.balance);
+        if (balRes.status === 'fulfilled') setBalance({ ...balRes.value?.balance, availableMinutes: (balRes.value as any)?.availableMinutes });
         if (txRes.status === 'fulfilled') setTransactions(txRes.value?.transactions ?? []);
         if (subRes.status === 'fulfilled') setSubscription(subRes.value?.subscription ?? null);
       } catch {
@@ -54,10 +54,10 @@ export const VenterWallet = () => {
   };
 
   const isCredit = (tx: any) => {
-    return ['subscription_payment', 'credit_purchase', 'tip_received'].includes(tx.type);
+    return ['subscription_payment', 'credit_purchase', 'tip_received', 'deposit', 'top_up', 'ad_reward', 'refund'].includes(tx.type);
   };
 
-  const minutes = typeof balance === 'object' ? Math.floor(balance?.minutes ?? 0) : Math.floor(Number(balance ?? 0));
+  const minutes = typeof balance === 'object' ? Math.floor(balance?.availableMinutes ?? balance?.minutes ?? 0) : Math.floor(Number(balance ?? 0));
   const messages = typeof balance === 'object' ? Math.floor(balance?.messages ?? 0) : 0;
 
   return (
@@ -74,7 +74,7 @@ export const VenterWallet = () => {
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/80 mb-4">
             Your Wallet
           </p>
-          {subscription?.status === 'active' ? (() => {
+          {['active', 'trialing'].includes(subscription?.status) ? (() => {
             const memberMins = balance?.member_minutes ?? minutes;
             const rolloverMins = balance?.rollover_minutes ?? 0;
             const total = Math.floor(memberMins + rolloverMins);
