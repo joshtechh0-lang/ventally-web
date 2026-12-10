@@ -4,7 +4,7 @@ import { GlassCard } from '../../components/ui/GlassCard';
 import { Button } from '../../components/ui/Button';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { Input } from '../../components/ui/Input';
-import { Link2, Copy, Check, TrendingUp, Users, DollarSign, Share2 } from 'lucide-react';
+import { Link2, Copy, Check, TrendingUp, Users, DollarSign, Share2, User, Mail, MessageSquare, Plus, Minus } from 'lucide-react';
 import apiInstance from '../../api/apiInstance';
 import { toastSuccess, toastError } from '../../utils/toast';
 
@@ -16,7 +16,8 @@ export const AffiliateScreen = () => {
   const [copied, setCopied] = useState(false);
   const [applying, setApplying] = useState(false);
   const [applied, setApplied] = useState(false);
-  const [form, setForm] = useState({ name: '', email: '', website: '', reason: '' });
+  const [form, setForm] = useState({ name: '', email: '', website: '', reason: '', instagram_link: '', tiktok_link: '', facebook_link: '', x_link: '' });
+  const [socialOpen, setSocialOpen] = useState(false);
 
   useEffect(() => {
     // Get affiliate code from user profile
@@ -61,6 +62,7 @@ export const AffiliateScreen = () => {
 
   const handleApply = async () => {
     if (!form.name || !form.email) return toastError('Name and email are required');
+    if (!form.reason.trim()) return toastError('Please tell us how you would promote Ventally');
     setApplying(true);
     try {
       await apiInstance.post('affiliates/application', {
@@ -68,6 +70,10 @@ export const AffiliateScreen = () => {
         email: form.email,
         website: form.website,
         reason: form.reason,
+        instagram_link: form.instagram_link.trim() || null,
+        tiktok_link: form.tiktok_link.trim() || null,
+        facebook_link: form.facebook_link.trim() || null,
+        x_link: form.x_link.trim() || null,
       });
       setApplied(true);
       toastSuccess('Application submitted! We will review and get back to you.');
@@ -91,46 +97,89 @@ export const AffiliateScreen = () => {
             <p className="text-white/60 text-sm">We will review your application and get back to you within 2-3 business days.</p>
           </GlassCard>
         ) : (
-          <GlassCard bordered padding="lg">
-            <div className="text-center mb-6">
-              <Link2 size={40} className="text-primary mx-auto mb-4" />
-              <h2 className="text-xl font-bold text-white mb-2">Become an Affiliate</h2>
-              <p className="text-white/60 text-sm">Earn commissions by referring new users to Ventally.</p>
-            </div>
-            <div className="space-y-4 mb-6">
-              <Input
-                label="Full Name"
-                placeholder="Your name"
-                value={form.name}
-                onChange={e => setForm(p => ({ ...p, name: e.target.value }))}
-              />
-              <Input
-                label="Email"
-                placeholder="your@email.com"
-                value={form.email}
-                onChange={e => setForm(p => ({ ...p, email: e.target.value }))}
-              />
-              <Input
-                label="Website or Social Media (optional)"
-                placeholder="https://yourwebsite.com"
-                value={form.website}
-                onChange={e => setForm(p => ({ ...p, website: e.target.value }))}
-              />
+          <div>
+            <h2 className="text-4xl font-bold text-white mb-2">Become an affiliate</h2>
+            <p className="text-white/70 text-lg mb-8">Earn commissions by referring new users to Ventally.</p>
+            <div className="space-y-5 mb-6">
               <div>
-                <label className="block text-sm text-white/70 mb-2">Why do you want to be an affiliate?</label>
-                <textarea
-                  className="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-primary resize-none"
-                  rows={4}
-                  placeholder="Tell us about your audience and how you plan to promote Ventally..."
-                  value={form.reason}
-                  onChange={e => setForm(p => ({ ...p, reason: e.target.value }))}
+                <label className="block text-base text-white mb-2">Full name *</label>
+                <Input
+                  leftIcon={<User size={20} />}
+                  placeholder="Your name"
+                  value={form.name}
+                  onChange={e => setForm(p => ({ ...p, name: e.target.value }))}
                 />
+              </div>
+              <div>
+                <label className="block text-base text-white mb-2">Email address *</label>
+                <Input
+                  leftIcon={<Mail size={20} />}
+                  placeholder="you@example.com"
+                  value={form.email}
+                  onChange={e => setForm(p => ({ ...p, email: e.target.value }))}
+                />
+              </div>
+              <div>
+                <label className="block text-base text-white mb-2">Website (optional)</label>
+                <Input
+                  leftIcon={<Link2 size={20} />}
+                  placeholder="https://"
+                  value={form.website}
+                  onChange={e => setForm(p => ({ ...p, website: e.target.value }))}
+                />
+              </div>
+              <div>
+                <label className="block text-base text-white mb-2">How would you promote Ventally? *</label>
+                <div className="relative">
+                  <MessageSquare size={20} className="absolute left-4 top-4 text-white/80" />
+                  <textarea
+                    className="w-full bg-white/10 border border-white/20 rounded-xl pl-12 pr-4 py-3 text-white text-sm focus:outline-none focus:border-primary resize-none"
+                    rows={4}
+                    placeholder="Tell us about your audience and why you'd like to join."
+                    value={form.reason}
+                    onChange={e => setForm(p => ({ ...p, reason: e.target.value }))}
+                  />
+                </div>
+              </div>
+              <div className="rounded-xl border border-white/20 bg-white/5">
+                <button
+                  type="button"
+                  onClick={() => setSocialOpen(o => !o)}
+                  className="w-full flex items-center gap-3 px-4 py-4 text-left"
+                >
+                  <Link2 size={20} className="text-white/80" />
+                  <span className="flex-1">
+                    <span className="block text-white font-semibold">Social profiles</span>
+                    <span className="block text-white/55 text-sm">Optional</span>
+                  </span>
+                  {socialOpen ? <Minus size={20} className="text-white" /> : <Plus size={20} className="text-white" />}
+                </button>
+                {socialOpen && (
+                  <div className="px-4 pb-4 space-y-3">
+                    {([
+                      ['instagram_link', 'Instagram', 'instagram.com/yourprofile'],
+                      ['tiktok_link', 'TikTok', 'tiktok.com/@yourprofile'],
+                      ['facebook_link', 'Facebook', 'facebook.com/yourprofile'],
+                      ['x_link', 'X', 'x.com/yourprofile'],
+                    ] as const).map(([key, name, ph]) => (
+                      <div key={key}>
+                        <label className="block text-sm text-white/70 mb-1.5">{name}</label>
+                        <Input
+                          placeholder={ph}
+                          value={form[key]}
+                          onChange={e => setForm(p => ({ ...p, [key]: e.target.value }))}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
             <Button variant="primary" fullWidth loading={applying} onClick={handleApply}>
-              Submit Application
+              Submit application
             </Button>
-          </GlassCard>
+            <p className="text-center text-white/70 text-sm mt-3">Our team will review your application.</p>
+          </div>
         )}
       </div>
     );

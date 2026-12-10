@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Shield, CheckCircle, ExternalLink, Loader2 } from 'lucide-react';
+import { Shield, CheckCircle, ExternalLink, Loader2, GraduationCap, BookOpen, Award, SquarePlus, Users } from 'lucide-react';
 import { GlassCard } from '../../components/ui/GlassCard';
 import { Button } from '../../components/ui/Button';
 import { PageHeader } from '../../components/ui/PageHeader';
@@ -25,6 +25,15 @@ function formatCommunityType(type: string | null | undefined): string {
   if (!type) return 'Community Member';
   return COMMUNITY_LABELS[type.toLowerCase()] ?? type;
 }
+
+const QUALIFIERS = [
+  { label: 'Students', Icon: GraduationCap },
+  { label: 'Teachers & educators', Icon: BookOpen },
+  { label: 'Active military', Icon: Shield },
+  { label: 'Veterans', Icon: Award },
+  { label: 'Healthcare workers', Icon: SquarePlus },
+  { label: 'Nonprofit employees', Icon: Users },
+];
 
 // ---------------------------------------------------------------------------
 // TYPES
@@ -148,7 +157,6 @@ export const VerifyPassScreen = () => {
     <div className="page-wrapper page-wrapper--wide animate-fade-in">
       <PageHeader
         title="Community Discount"
-        subtitle="Verify your status for 20% off all sessions"
         onBack={() => navigate(-1)}
       />
 
@@ -181,63 +189,30 @@ export const VerifyPassScreen = () => {
           )}
         </GlassCard>
       ) : (
-        <GlassCard bordered padding="lg" className="mb-6">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
-              <Shield size={24} className="text-primary" />
-            </div>
-            <div>
-              <p className="text-base font-bold text-white">Community Discount — 20% Off</p>
-              <p className="text-sm text-white/60">Qualifying members receive 20% off every session</p>
-            </div>
-          </div>
-
-          {/* Who qualifies */}
-          <div className="space-y-2 mt-2">
-            {[
-              'Students',
-              'Teachers & Educators',
-              'Active Military',
-              'Veterans',
-              'Healthcare Workers',
-              'Non-Profit Employees',
-            ].map(item => (
-              <div key={item} className="flex items-center gap-2">
-                <span className="text-primary font-bold text-sm">•</span>
-                <p className="text-sm text-white/80">{item}</p>
-              </div>
-            ))}
-          </div>
+        <GlassCard bordered padding="lg" className="mb-8 text-center">
+          <p className="text-6xl font-bold text-white leading-none">20% off</p>
+          <p className="text-xl text-white mt-3">All Ventally sessions</p>
+          <div className="h-px bg-white/15 my-5" />
+          <p className="text-base text-white/80">Verify your community status to unlock your discount.</p>
         </GlassCard>
       )}
 
+      {/* ── Who qualifies ── */}
+      <h2 className="text-2xl font-bold text-white mb-4">Who qualifies</h2>
+      <div className="grid grid-cols-2 gap-3 mb-8">
+        {QUALIFIERS.map(({ label, Icon }) => (
+          <div key={label} className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/5 px-4 py-4">
+            <Icon size={26} strokeWidth={1.6} className="text-white flex-shrink-0" />
+            <span className="text-white text-base leading-snug">{label}</span>
+          </div>
+        ))}
+      </div>
+
       {/* ── How it works ── */}
-      <GlassCard bordered padding="lg" className="mb-6">
-        <p className="text-sm font-semibold text-white mb-4">How It Works</p>
-        <div className="space-y-4">
-          {[
-            {
-              n: 1,
-              text: 'Tap "Verify My Status" below.',
-            },
-            {
-              n: 2,
-              text: 'Complete the short verification form in a new tab.',
-            },
-            {
-              n: 3,
-              text: 'Return here — your discount is applied automatically.',
-            },
-          ].map(step => (
-            <div key={step.n} className="flex items-start gap-3">
-              <div className="w-7 h-7 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center flex-shrink-0 mt-0.5">
-                <span className="text-xs font-bold text-primary">{step.n}</span>
-              </div>
-              <p className="text-sm text-white/70 leading-relaxed">{step.text}</p>
-            </div>
-          ))}
-        </div>
-      </GlassCard>
+      <h2 className="text-2xl font-bold text-white mb-2">How it works</h2>
+      <p className="text-base text-white/80 leading-relaxed mb-8">
+        Complete the secure verification form. Your discount is applied automatically once verified.
+      </p>
 
       {/* ── CTA ── */}
       {isVerified ? (
@@ -276,7 +251,7 @@ export const VerifyPassScreen = () => {
           leftIcon={<ExternalLink size={16} />}
           onClick={handleStartVerification}
         >
-          Verify My Status
+          Verify my status
         </Button>
       )}
     </div>
