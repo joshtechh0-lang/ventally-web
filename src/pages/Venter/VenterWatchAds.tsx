@@ -55,6 +55,8 @@ function AdSenseBanner({ onStatus }: { onStatus: (s: 'filled' | 'unfilled') => v
 }
 
 const AD_COUNT = 3;
+// Web rewarded ads are paused until Google approves the ad account. Set to true to switch them back on.
+const WEB_ADS_ENABLED: boolean = false;
 const AD_DURATION = 30; // seconds per ad (simulated)
 const STORAGE_KEY = 'ventally_ad_progress';
 
@@ -175,11 +177,12 @@ export const VenterWatchAds = () => {
     <div className="page-wrapper page-wrapper--wide animate-fade-in">
       <PageHeader
         title="Free session"
-        subtitle="Watch 3 short ads to unlock 5 free minutes or 20 chat messages"
+        subtitle={WEB_ADS_ENABLED ? "Watch 3 short ads to unlock 5 free minutes or 20 chat messages" : "Earn free minutes by watching ads in the Ventally app"}
         onBack={() => navigate(-1)}
       />
 
       {/* Progress bar */}
+      {WEB_ADS_ENABLED && (
       <GlassCard bordered padding="lg" className="mb-6">
         <p className="text-xs font-semibold uppercase tracking-widest text-white/50 mb-4">Your progress today</p>
         <div className="flex items-center gap-3 mb-4">
@@ -208,6 +211,7 @@ export const VenterWatchAds = () => {
           {rewardClaimed && '✅ Reward added to your Wallet!'}
         </p>
       </GlassCard>
+      )}
 
       {/* Already completed today — no reward to show, no ads to watch */}
       {allDone && !rewardClaimed && !completedThisSession && (
@@ -224,8 +228,20 @@ export const VenterWatchAds = () => {
         </GlassCard>
       )}
 
+      {/* Web ads are paused: point people to the app */}
+      {!WEB_ADS_ENABLED && (
+        <GlassCard bordered padding="lg" className="mb-6 text-center">
+          <div className="w-16 h-16 rounded-2xl bg-primary/20 flex items-center justify-center mx-auto mb-4">
+            <span className="text-3xl">📱</span>
+          </div>
+          <h3 className="text-white font-bold text-lg mb-2">Earn free minutes in the Ventally app</h3>
+          <p className="text-white/55 text-sm mb-6">Watching ads for free minutes is available in the Ventally app for now. Open the app, go to Free session and watch 3 short ads.</p>
+          <Button variant="primary" onClick={() => navigate('/venter')} fullWidth>Back to home</Button>
+        </GlassCard>
+      )}
+
       {/* Ad player area */}
-      {!allDone && !rewardClaimed && (
+      {WEB_ADS_ENABLED && !allDone && !rewardClaimed && (
         <GlassCard bordered padding="lg" className="mb-6 text-center">
           {/* AdSense unit — only mounted while watching; key=adsWatched
               forces a fresh <ins> element for each new ad, which is
@@ -337,7 +353,7 @@ export const VenterWatchAds = () => {
       )}
 
       {/* How it works */}
-      {!allDone && (
+      {WEB_ADS_ENABLED && !allDone && (
         <GlassCard padding="md">
           <p className="text-xs font-semibold text-white/50 uppercase tracking-widest mb-3">How it works</p>
           <div className="space-y-2.5">
