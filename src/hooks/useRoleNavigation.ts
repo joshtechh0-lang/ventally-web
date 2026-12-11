@@ -19,7 +19,7 @@ export const useRoleNavigation = () => {
     // 2. Role Specific Checks
     else if (normalizedRole === 'venter') {
       if (!user.displayName) {
-        target = '/signup/questions';
+        target = '/signup/nickname';
       } else {
         target = '/venter/home';
       }

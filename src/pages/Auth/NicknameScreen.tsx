@@ -62,8 +62,8 @@ export const NicknameScreen = () => {
         } else if (userType === 'listener') {
           navigate('/signup/listener-training', { state: { userType } });
         } else {
-          // Venter norm: optional questions hero
-          navigate('/signup/questions', { state: { userType } });
+          // Venter: profile questions removed from sign-up, go straight home
+          navigate('/venter/home', { replace: true });
         }
       } else {
         setError((response as any)?.error || t('Common.error') || 'Failed to save');
