@@ -4,13 +4,12 @@ importScripts('https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-com
 importScripts('/fcm-notification-utils.js');
 
 firebase.initializeApp({
-  apiKey: 'AIzaSyDn0F3nAFjEgJPHgf11nshfUB6CNlZS744',
-  authDomain: 'ventally.firebaseapp.com',
-  projectId: 'ventally',
-  storageBucket: 'ventally.firebasestorage.app',
-  messagingSenderId: '881570925381',
-  appId: '1:881570925381:web:ef0e83c98432d40706cc2c',
-  measurementId: 'G-3VKVBRLZR9',
+  apiKey: 'AIzaSyAuhc-jeprRwffHVju-phyP4A4S5zIGXXc',
+  authDomain: 'ventally-app-s1jebo.firebaseapp.com',
+  projectId: 'ventally-app-s1jebo',
+  storageBucket: 'ventally-app-s1jebo.firebasestorage.app',
+  messagingSenderId: '477948157179',
+  appId: '1:477948157179:web:d7545f9b89b593145c245e',
 });
 
 const messaging = firebase.messaging();

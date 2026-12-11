@@ -4,9 +4,7 @@ import { getMessagingInstance } from '../firebaseConfig';
 import apiInstance, { getAccessToken } from '../apiInstance';
 import { parseFcmPayload, showWebPushNotification } from '../../utils/fcmPayload';
 
-const VAPID_KEY =
-  import.meta.env.VITE_FIREBASE_VAPID_KEY ||
-  'BAJN9xfivYMOiCN2uRrX50iS2lOwaa8YoFkeM1wS4nD8CE1O8fxzgunfpcSf1bxC7PDyVAXQxgSoNHOvdlb1Q9U';
+const VAPID_KEY = 'BLOqDeHg0xtt4OvUsvPFBPWw0gSbYYNdBDWK5qLWJQ4d75vvLZU2nWtal-5HRhiYrlq7GhUTiiwV-rVBvaBN2pE';
 
 const APP_VERSION = '1.0.0';
 const FCM_TOKEN_KEY = 'fcmToken';
