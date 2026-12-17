@@ -105,7 +105,9 @@ export const ActiveCall = () => {
     if (role !== 'venter') return;
     apiInstance.get('wallet/balance').then((res: any) => {
       const mins = res?.data?.balance?.minutes ?? res?.data?.minutes ?? null;
-      if (mins !== null) setWalletMinutes(Math.floor(Number(mins)));
+      // Members spend member minutes first, so count them too; otherwise a paid member with an empty wallet is warned at once
+      const memberMins = Number(res?.data?.balance?.member_minutes ?? res?.data?.member_minutes ?? 0) || 0;
+      if (mins !== null) setWalletMinutes(Math.floor(Number(mins) + memberMins));
     }).catch(() => {});
   }, [role]);
 
