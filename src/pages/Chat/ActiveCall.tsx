@@ -85,6 +85,7 @@ export const ActiveCall = () => {
   const [walletMinutes, setWalletMinutes] = useState<number | null>(null);
   const [showLowMinutesWarning, setShowLowMinutesWarning] = useState(false);
   const [lowMinutesDismissed, setLowMinutesDismissed] = useState(false);
+  const [hasMemberMinutes, setHasMemberMinutes] = useState<boolean | null>(null);
   const [audioInputs, setAudioInputs] = useState<AudioDeviceInfo[]>([]);
   const [audioOutputs, setAudioOutputs] = useState<AudioDeviceInfo[]>([]);
   const callStatus: 'connecting' | 'connected' | 'ended' = isJoined ? 'connected' : 'connecting';
@@ -107,6 +108,7 @@ export const ActiveCall = () => {
       const mins = res?.data?.balance?.minutes ?? res?.data?.minutes ?? null;
       // Members spend member minutes first, so count them too; otherwise a paid member with an empty wallet is warned at once
       const memberMins = Number(res?.data?.balance?.member_minutes ?? res?.data?.member_minutes ?? 0) || 0;
+      setHasMemberMinutes(memberMins > 0);
       if (mins !== null) setWalletMinutes(Math.floor(Number(mins) + memberMins));
     }).catch(() => {});
   }, [role]);
@@ -292,7 +294,7 @@ export const ActiveCall = () => {
             </p>
           )}
           {/* Rate display — venter sees cost, listener sees earnings */}
-          {callStatus === 'connected' && (
+          {callStatus === 'connected' && (role !== 'venter' || hasMemberMinutes === false) && (
             <p className="text-xs text-white/40 mt-1">
               {role === 'venter' ? '$0.69/min · voice' : '💰 You earn per minute'}
             </p>
